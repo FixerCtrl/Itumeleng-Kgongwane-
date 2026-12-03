@@ -20,7 +20,7 @@ Static, responsive multi-page portfolio built with HTML, CSS and JavaScript.
 
 All provided career and project information is kept in the relevant page. The site source contains no real photographs; the portrait, project and award visuals are CSS graphics/placeholders. No generic stock or external photos are used. Replace the placeholders only with approved owner, project, mill, study and award images.
 
-The light theme is the default. Visitors can switch to the original navy-and-cyan dark theme from any page; their choice is saved in that browser.
+The site uses a single light theme with a white background, navy navigation and restrained blue accents.
 
 The homepage has an owner portrait space and three labelled photo spaces for research, mill/process and speaking/recognition images. Replace the `.owner-photo-space` placeholder in `index.html` with `<img class="owner-photo-image" src="images/portfolio/itumeleng.jpg" alt="Itumeleng D. Kgongwane">`. Replace each `.photo-slot` with an image such as `<img class="photo-slot-image" src="images/portfolio/lab.jpg" alt="Itumeleng reviewing a laboratory trial">`. Use approved images and descriptive alt text. Article thumbnails use the `image` and `imageAlt` fields in `content.json`.
 
@@ -82,4 +82,4 @@ Once deployed, verify the site in Google Search Console and submit the generated
 
 ## Validation
 
-Check JavaScript syntax with `node --check script.js`, `node --check search.js`, `node --check theme.js`, `node --check content.js`, `node --check resources.js` and `node --check generate-site-files.mjs`. Validate `content.json` and local HTML navigation when publishing content or changing links. Links that look like buttons remain anchor elements for navigation and keyboard accessibility; action controls use actual buttons.
+Check JavaScript syntax with `node --check script.js`, `node --check search.js`, `node --check content.js`, `node --check resources.js` and `node --check generate-site-files.mjs`. Validate `content.json` and local HTML navigation when publishing content or changing links. Links that look like buttons remain anchor elements for navigation and keyboard accessibility; action controls use actual buttons.
