@@ -22,7 +22,20 @@ All provided career and project information is kept in the relevant page. The si
 
 The site uses a single light theme with a white background, navy navigation and restrained blue accents.
 
-The homepage has an owner portrait space and three labelled photo spaces for research, mill/process and speaking/recognition images. Replace the `.owner-photo-space` placeholder in `index.html` with `<img class="owner-photo-image" src="images/portfolio/itumeleng.jpg" alt="Itumeleng D. Kgongwane">`. Replace each `.photo-slot` with an image such as `<img class="photo-slot-image" src="images/portfolio/lab.jpg" alt="Itumeleng reviewing a laboratory trial">`. Use approved images and descriptive alt text. Article thumbnails use the `image` and `imageAlt` fields in `content.json`.
+### Photo locations
+
+The homepage photo targets are marked with `data-photo-slot` attributes in `index.html`. Search for the slot name to find the exact placeholder in the source.
+
+| Photo slot | Suggested file | What to use |
+| --- | --- | --- |
+| `home-portrait` | `images/portfolio/itumeleng.jpg` | Current, professional portrait; vertical crop. |
+| `home-lab-research` | `images/portfolio/lab-research.jpg` | Itumeleng in a lab, reviewing a trial or discussing research. |
+| `home-mill-process` | `images/portfolio/mill-process.jpg` | Mill, manufacturing equipment or an approved site photograph. |
+| `home-speaking-recognition` | `images/portfolio/speaking-recognition.jpg` | Speaking, presenting or receiving recognition. |
+
+Create the `images/portfolio/` folder if needed. For the portrait, replace the `.owner-photo-space` placeholder with `<img class="owner-photo-image" src="images/portfolio/itumeleng.jpg" alt="Itumeleng D. Kgongwane">`. For the other three targets, replace each `.photo-slot` placeholder with `<img class="photo-slot-image" src="images/portfolio/lab-research.jpg" alt="Itumeleng reviewing a laboratory research trial">`, using the matching filename and a specific description for each photograph. Keep images approved for public use and write alt text that describes the actual image.
+
+Article thumbnails are optional and use the `image` and `imageAlt` fields in `content.json`; save those files under `images/portfolio/` too. The artwork on the Awards page and the homepage award panel is currently decorative CSS, not a photo slot. Adding ceremony or award photographs there requires replacing those specific graphics in the page markup.
 
 The primary navigation links directly to Home, Selected work, Expertise, About, Career, Blogs and Resources. LinkedIn updates and Awards are grouped under More. Search is a visible header action on every page and a search form is available near the top of the homepage. The contact call-to-action remains visible on larger screens.
 
@@ -32,7 +45,9 @@ The Resources page includes a project readiness checklist. Progress is stored on
 
 ### Publishing articles and LinkedIn posts
 
-This is a static site, so it has no secure admin login or direct file-upload interface. The homepage reserves three blog and three LinkedIn preview cards; these are explicitly marked placeholders until real content is published. Add approved writing and post previews to `content.json`, add any image files to the site (for example `images/portfolio/`), then commit and push changes to `main`. The Blogs page lists and searches the local article archive, including article body text, and articles open on that page. LinkedIn previews are manually curated and shown on the homepage and LinkedIn page. Do not enter unpublished or unapproved material.
+This is a static site deployed through GitHub Actions, so it cannot securely authenticate administrators or save uploads by itself. A real editor for profile, case studies, articles and photos needs a CMS plus an authenticated backend. A Git-backed CMS such as Decap CMS is possible, but it requires an OAuth/authentication service and permissions to be configured before publishing an admin screen. Never put GitHub credentials or access tokens in browser JavaScript. Until that is configured, make approved changes in the repository as described below.
+
+The homepage reserves three blog and three LinkedIn preview cards; these are explicitly marked placeholders until real content is published. Add approved writing and post previews to `content.json`, add any image files to the site under `images/portfolio/`, then commit and push changes to `main`. The Blogs page lists and searches the local article archive, including article body text, and articles open on that page. LinkedIn previews are manually curated and shown on the homepage and LinkedIn page. Do not enter unpublished or unapproved material.
 
 ### Site updates and deployment
 
