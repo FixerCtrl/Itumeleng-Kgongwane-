@@ -53,7 +53,7 @@ Create the `images/portfolio/` folder if needed. For `home-portrait`, replace `.
 
 Article thumbnails are optional and use the `image` and `imageAlt` fields in `content.json`; save those files under `images/portfolio/` too. The artwork on the Awards page and the homepage award panel is currently decorative CSS, not a photo slot. Adding ceremony or award photographs there requires replacing those specific graphics in the page markup.
 
-The primary navigation links directly to Home, Selected work, Expertise, About, Career, Blogs and Resources. LinkedIn updates and Awards are grouped under More. A compact search field in the header on every page submits directly to the site-wide results page; the homepage also has a larger search form. The contact call-to-action remains visible on larger screens.
+The primary navigation links directly to Home, Selected work, Expertise, About, Career, Blogs and Resources. LinkedIn updates and Awards are grouped under More. The only site-wide search form sits below the homepage hero text and portrait and opens the results page. Visitors can return to the homepage to start another search. The contact call-to-action remains visible on larger screens.
 
 The homepage features a branded **Follow on LinkedIn** action, and every page footer includes a labelled LinkedIn follow link alongside email and phone contact icons. LinkedIn is the only social profile currently linked because it is the only profile URL supplied and verified in the site content. Add other social links only after the owner confirms the correct public profile URLs; do not guess handles or link to unrelated accounts.
 

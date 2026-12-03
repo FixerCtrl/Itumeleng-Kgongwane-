@@ -29,14 +29,14 @@ const siteEntries = [
 
 const searchInput = document.querySelector('#site-search-input');
 const results = document.querySelector('#search-results');
-if (searchInput && results) {
+if (results) {
   const searchableEntries = [...siteEntries];
   const normalize = value => value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}%]+/gu, ' ').trim();
-  const query = new URLSearchParams(window.location.search).get('q') || '';
-  searchInput.value = query;
+  let query = new URLSearchParams(window.location.search).get('q') || '';
+  if (searchInput) searchInput.value = query;
 
   function showResults() {
-    const terms = normalize(searchInput.value).split(/\s+/).filter(Boolean);
+    const terms = normalize(searchInput ? searchInput.value : query).split(/\s+/).filter(Boolean);
     results.replaceChildren();
     if (!terms.length) {
       const prompt = document.createElement('p');
@@ -73,11 +73,15 @@ if (searchInput && results) {
     results.append(list);
   }
 
-  searchInput.addEventListener('input', showResults);
-  document.querySelector('.search-page-form').addEventListener('submit', event => {
+  searchInput?.addEventListener('input', () => {
+    query = searchInput.value;
+    showResults();
+  });
+  document.querySelector('.search-page-form')?.addEventListener('submit', event => {
     event.preventDefault();
     const url = new URL(window.location.href);
     url.searchParams.set('q', searchInput.value);
+    query = searchInput.value;
     window.history.replaceState({}, '', url);
     showResults();
   });
