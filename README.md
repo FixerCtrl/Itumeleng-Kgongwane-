@@ -24,7 +24,7 @@ The site uses a single light theme with a white background, navy navigation and 
 
 ### Photo locations
 
-The homepage photo targets are marked with `data-photo-slot` attributes in `index.html`. Search for the slot name to find the exact placeholder in the source.
+All owner and project photo targets are marked with `data-photo-slot` attributes. Search for a slot name to find the exact placeholder in its page source.
 
 | Photo slot | Suggested file | What to use |
 | --- | --- | --- |
@@ -32,12 +32,28 @@ The homepage photo targets are marked with `data-photo-slot` attributes in `inde
 | `home-lab-research` | `images/portfolio/lab-research.jpg` | Itumeleng in a lab, reviewing a trial or discussing research. |
 | `home-mill-process` | `images/portfolio/mill-process.jpg` | Mill, manufacturing equipment or an approved site photograph. |
 | `home-speaking-recognition` | `images/portfolio/speaking-recognition.jpg` | Speaking, presenting or receiving recognition. |
+| `about-profile` | `images/portfolio/itumeleng-about.jpg` | Professional portrait shown on the About page. |
+| `about-lab-research` | `images/portfolio/about-research.jpg` | Research, trials or technical review. |
+| `about-team-leadership` | `images/portfolio/team-leadership.jpg` | Team collaboration, mentoring or project leadership. |
+| `about-speaking` | `images/portfolio/about-speaking.jpg` | Industry discussions, presentations or events. |
+| `career-mill-operations` | `images/portfolio/career-mill.jpg` | Manufacturing, mill visits or process improvement. |
+| `career-r-and-d` | `images/portfolio/career-research.jpg` | R&amp;D collaboration, testing or scale-up. |
+| `career-education` | `images/portfolio/education.jpg` | Graduation, study or a professional milestone. |
+| `work-product-development` | `images/portfolio/product-development.jpg` | Product trials, materials or packaging work. |
+| `work-mill-scale-up` | `images/portfolio/mill-scale-up.jpg` | Process equipment, site work or mill operations. |
+| `work-collaboration` | `images/portfolio/project-team.jpg` | Project teams, customer trials or technical reviews. |
+| `expertise-technical-review` | `images/portfolio/technical-review.jpg` | Technical review, analysis or process assessment. |
+| `expertise-commercial-analysis` | `images/portfolio/commercial-analysis.jpg` | Financial modelling, market analysis or planning. |
+| `expertise-speaking` | `images/portfolio/advisory-speaking.jpg` | Presentations, workshops or leadership discussions. |
+| `award-global-gold-2022` | `images/portfolio/global-gold-2022.jpg` | Graz ceremony or award presentation. |
+| `award-general-manager-2024` | `images/portfolio/general-manager-award.jpg` | General Manager’s Award presentation. |
+| `award-value-2021` | `images/portfolio/value-award-2021.jpg` | Annual Value Award recognition. |
 
-Create the `images/portfolio/` folder if needed. For the portrait, replace the `.owner-photo-space` placeholder with `<img class="owner-photo-image" src="images/portfolio/itumeleng.jpg" alt="Itumeleng D. Kgongwane">`. For the other three targets, replace each `.photo-slot` placeholder with `<img class="photo-slot-image" src="images/portfolio/lab-research.jpg" alt="Itumeleng reviewing a laboratory research trial">`, using the matching filename and a specific description for each photograph. Keep images approved for public use and write alt text that describes the actual image.
+Create the `images/portfolio/` folder if needed. For `home-portrait`, replace `.owner-photo-space` with `<img class="owner-photo-image" src="images/portfolio/itumeleng.jpg" alt="Itumeleng D. Kgongwane">`. For `about-profile`, replace `.identity-photo-slot` with `<img class="identity-photo-slot-image" src="images/portfolio/itumeleng-about.jpg" alt="Itumeleng D. Kgongwane">`. For all other slots, replace `.photo-slot` with an `<img class="photo-slot-image" ...>` using the matching filename and a specific description for that photograph. Keep images approved for public use and write alt text that describes the actual image.
 
 Article thumbnails are optional and use the `image` and `imageAlt` fields in `content.json`; save those files under `images/portfolio/` too. The artwork on the Awards page and the homepage award panel is currently decorative CSS, not a photo slot. Adding ceremony or award photographs there requires replacing those specific graphics in the page markup.
 
-The primary navigation links directly to Home, Selected work, Expertise, About, Career, Blogs and Resources. LinkedIn updates and Awards are grouped under More. Search is a visible header action on every page and a search form is available near the top of the homepage. The contact call-to-action remains visible on larger screens.
+The primary navigation links directly to Home, Selected work, Expertise, About, Career, Blogs and Resources. LinkedIn updates and Awards are grouped under More. A compact search field in the header on every page submits directly to the site-wide results page; the homepage also has a larger search form. The contact call-to-action remains visible on larger screens.
 
 The homepage features a branded **Follow on LinkedIn** action, and every page footer includes a labelled LinkedIn follow link alongside email and phone contact icons. LinkedIn is the only social profile currently linked because it is the only profile URL supplied and verified in the site content. Add other social links only after the owner confirms the correct public profile URLs; do not guess handles or link to unrelated accounts.
 
