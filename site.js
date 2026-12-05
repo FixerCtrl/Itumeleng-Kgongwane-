@@ -44,3 +44,44 @@ backToTop.addEventListener('click', () => {
 });
 window.addEventListener('scroll', updateBackToTop, { passive: true });
 updateBackToTop();
+
+const privacyNoticeKey = 'itumeleng-privacy-notice-dismissed';
+let showPrivacyNotice = true;
+try {
+  showPrivacyNotice = sessionStorage.getItem(privacyNoticeKey) !== 'true';
+} catch (error) {
+  console.warn('Unable to read the privacy notice session state.', error);
+}
+
+if (showPrivacyNotice) {
+  const notice = document.createElement('aside');
+  notice.className = 'privacy-notice';
+  notice.setAttribute('aria-label', 'Privacy notice');
+  notice.setAttribute('role', 'status');
+  notice.setAttribute('aria-live', 'polite');
+
+  const message = document.createElement('p');
+  message.textContent = 'Privacy note: no analytics or advertising cookies. Worksheet progress stays in this browser; Google Fonts are loaded externally. ';
+
+  const details = document.createElement('a');
+  details.href = 'privacy.html';
+  details.textContent = 'Privacy details';
+  message.append(details);
+
+  const dismiss = document.createElement('button');
+  dismiss.className = 'privacy-notice-dismiss';
+  dismiss.type = 'button';
+  dismiss.textContent = 'Dismiss';
+  dismiss.setAttribute('aria-label', 'Dismiss privacy notice for this session');
+  dismiss.addEventListener('click', () => {
+    notice.remove();
+    try {
+      sessionStorage.setItem(privacyNoticeKey, 'true');
+    } catch (error) {
+      console.warn('Unable to save the privacy notice session state.', error);
+    }
+  });
+
+  notice.append(message, dismiss);
+  document.body.append(notice);
+}
