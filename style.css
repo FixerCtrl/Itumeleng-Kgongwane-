@@ -3720,13 +3720,54 @@ header.nav{
   }
 }
 
+/* Alternating section surfaces help visitors scan the portfolio by content group. */
+main.subpage>section:nth-of-type(2n):not(.page-hero){
+  border-block:1px solid #d5e0e9;
+  background:#eaf1f7;
+}
+main.subpage>section:nth-of-type(2n+1):not(.page-hero){
+  border-block:1px solid #e5ebf0;
+  background:#f8fafc;
+}
+main.subpage>section.page-hero{
+  border-bottom:1px solid #e1e9ef;
+  background:linear-gradient(135deg,#edf4f9 0%,#fff 78%);
+}
+main.home-page>section.home-hero{
+  border-bottom:1px solid #dce7ef;
+  background:linear-gradient(145deg,#edf5fa 0%,#fff 58%,#f6f9fb 100%);
+}
+main.home-page>section.home-proof{
+  border-block-color:#c5d6e3;
+  background:#e5eef5;
+}
+main.home-page>section.featured-carousel{
+  border-block-color:#dfe7ed;
+  background:#f6f8fa;
+}
+main.home-page>section.home-about-teaser{
+  border-block-color:#d1dee8;
+  background:#edf3f8;
+}
+main.home-page>section.home-paths{background:#fff}
+main.home-page>section.home-highlight{background:#f7f5ef}
+main.home-page>section.home-showcase{
+  border-block-color:#cbd9e4;
+  background:#e8f0f6;
+}
+main.home-page>section.home-updates{background:#fff}
+main.home-page>section.home-cta{
+  border-top-color:#d1dee8;
+  background:#eef4f8;
+}
+
 /* Give the homepage a clearer, more deliberate sequence of section surfaces. */
 .home-page>.home-hero{
   background:linear-gradient(145deg,#f1f7fb 0%,#fff 58%,#f8fafc 100%);
 }
 .home-page .home-search-card{
   border-color:#bfd2e1;
-  border-left:4px solid #438bc0;
+  border-left:1px solid #bfd2e1;
   background:linear-gradient(110deg,#f4f9fc 0%,#fff 68%);
   box-shadow:0 16px 38px rgba(23,50,77,.09);
 }
@@ -3786,9 +3827,6 @@ header.nav{
   .home-page>.home-showcase,
   .home-page>.home-cta{
     border-block-width:1px;
-  }
-  .home-page .home-search-card{
-    border-left-width:3px;
   }
 }
 
