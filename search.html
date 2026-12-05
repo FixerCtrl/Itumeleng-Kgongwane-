@@ -8,7 +8,17 @@
 <main id="main" class="subpage">
   <section class="page-hero"><div class="wrap"><div class="eyebrow">Search results</div><h1>Find what<br><span class="cy">you’re looking for.</span></h1><p class="lead">Results from across projects, skills, roles, qualifications and recognition.</p><div class="page-facts"><span><b>Who</b> Anyone exploring Itumeleng’s portfolio</span><span><b>What</b> Projects, expertise, career and awards</span><span><b>When</b> Whenever you need to find a topic</span><span><b>How</b> Search from the homepage hero</span><span><b>Why</b> Get directly to relevant information</span></div>
   </div></section>
-  <section class="page-section"><div class="wrap"><div id="search-results" class="search-page-results" aria-live="polite"><p>Enter a topic to search this site.</p></div></div></section>
+  <section class="page-section"><div class="wrap">
+    <form class="search-page-form" action="search.html" method="get" role="search">
+      <label for="site-search-input">Search or refine your results</label>
+      <div class="site-search-control">
+        <svg class="search-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="site-search-input" type="search" name="q" placeholder="Try a topic, project or skill">
+        <button type="submit">Search</button>
+      </div>
+    </form>
+    <div id="search-results" class="search-page-results" aria-live="polite"><p>Enter a topic to search this site.</p></div>
+  </div></section>
 </main>
 <footer><div class="wrap footer-inner"><a class="brand" href="index.html"><span><b>ITUMELENG KGONGWANE</b><small>Pretoria · South Africa</small></span></a><nav aria-label="Footer navigation"><a href="about.html">About</a><a href="expertise.html">Expertise</a><a href="work.html">Case studies</a><a href="contact.html">Contact</a><a href="blogs.html">Blogs</a></nav><div class="footer-social" aria-label="Contact Itumeleng">
 <a href="https://www.linkedin.com/in/itumelengidk/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.6H2.1V22h3.1V8.6ZM3.65 2A1.8 1.8 0 1 0 3.7 5.6 1.8 1.8 0 0 0 3.65 2ZM22 14.3c0-4-2.1-5.9-4.9-5.9a4.2 4.2 0 0 0-3.8 2.1V8.6h-3.1V22h3.1v-6.6c0-1.8.35-3.6 2.6-3.6s2.3 2.1 2.3 3.7V22H22v-7.7Z"/></svg></a>
