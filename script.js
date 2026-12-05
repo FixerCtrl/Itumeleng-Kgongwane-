@@ -130,9 +130,8 @@ if (featuredCarousel) {
 
   const syncToggle = () => {
     if (!toggleButton) return;
-    toggleButton.setAttribute('aria-pressed', String(userPaused));
     toggleButton.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
-    toggleButton.textContent = userPaused ? '▶' : 'Ⅱ';
+    toggleButton.textContent = userPaused ? 'Play' : 'Pause';
   };
 
   syncToggle();
