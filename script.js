@@ -58,6 +58,38 @@ filterButtons.forEach(button => button.addEventListener('click', () => {
   });
 }));
 
+const careerTimeline = document.querySelector('.career-timeline');
+if (careerTimeline) {
+  const timelineItems = [...careerTimeline.querySelectorAll('.tl')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    document.body.classList.add('has-timeline-motion');
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+
+    timelineItems.forEach(item => revealObserver.observe(item));
+  }
+
+  const updateTimelineProgress = () => {
+    if (reducedMotion.matches) return;
+    const bounds = careerTimeline.getBoundingClientRect();
+    const progressLine = window.innerHeight * 0.65 - bounds.top;
+    const progress = Math.min(1, Math.max(0, progressLine / bounds.height));
+    careerTimeline.style.setProperty('--timeline-progress', String(progress));
+  };
+
+  window.addEventListener('scroll', updateTimelineProgress, { passive: true });
+  window.addEventListener('resize', updateTimelineProgress);
+  filterButtons.forEach(button => button.addEventListener('click', updateTimelineProgress));
+  updateTimelineProgress();
+}
+
 // Prepare a consultation email without storing form data on this static site.
 const consultationForm = document.querySelector('#book-form');
 if (consultationForm) {
