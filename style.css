@@ -4792,3 +4792,91 @@ main.subpage>section>.wrap{
   }
   .privacy-notice-dismiss{padding-inline:10px}
 }
+
+@media(max-width:1220px){
+  .nav .links{
+    max-height:calc(100vh - 72px);
+    max-height:calc(100dvh - 72px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+    border-top:1px solid rgba(255,255,255,.1);
+    background:#17324d;
+  }
+  .nav .links>a,
+  .nav .links>.nav-mega-trigger{
+    min-height:48px;
+    color:#eaf3fa;
+  }
+  .nav .links>a:hover,
+  .nav .links>a[aria-current="page"],
+  .nav .links>.nav-mega-trigger:hover,
+  .nav .links>.nav-mega-trigger[aria-expanded="true"],
+  .nav .links>.nav-mega-trigger[aria-current="page"]{
+    border-color:rgba(255,255,255,.2);
+    background:rgba(255,255,255,.1);
+    color:#fff;
+  }
+  .nav .menu-btn{
+    min-width:84px;
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+  }
+  .nav .menu-btn:focus-visible,
+  .nav .links>a:focus-visible,
+  .nav .links>.nav-mega-trigger:focus-visible{
+    outline:2px solid #8cc8ef;
+    outline-offset:2px;
+  }
+}
+@media(max-width:560px){
+  .nav .links{
+    max-height:calc(100vh - 66px);
+    max-height:calc(100dvh - 66px);
+    border-radius:0 0 16px 16px;
+    padding-inline:16px;
+  }
+  .nav .menu-btn{min-width:76px}
+}
+
+.connect-card{width:min(100%,1080px)}
+.connect-profile{padding:clamp(30px,4.2vw,56px)}
+.connect-identity{
+  width:100%;
+  display:grid;
+  grid-template-columns:112px minmax(0,1fr);
+  align-items:center;
+  gap:clamp(20px,3vw,34px);
+}
+.connect-portrait{
+  width:112px;
+  height:112px;
+  margin:0;
+}
+.connect-intro{min-width:0}
+.connect-intro .eyebrow{margin-bottom:10px}
+.connect-profile h1{max-width:none}
+.connect-bio{margin-top:12px}
+.connect-links{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  margin-top:30px;
+}
+.connect-link{min-width:0;padding-inline:12px}
+.connect-qr-panel{padding:clamp(28px,4vw,48px)}
+.connect-qr-link{width:min(100%,300px)}
+@media(max-width:900px){
+  .connect-links{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .connect-identity{
+    grid-template-columns:1fr;
+    justify-items:center;
+    gap:16px;
+    text-align:center;
+  }
+  .connect-portrait{width:96px;height:96px}
+}

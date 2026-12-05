@@ -15,6 +15,7 @@ Static, responsive multi-page portfolio built with HTML, CSS and JavaScript.
 - `resources.html` — reusable engineering-to-investment readiness worksheet.
 - `contact.html` — contact details and email-based enquiry form.
 - `search.html` — site-wide search across pages, projects, roles and awards.
+- `privacy.html` — visitor-facing privacy and browser-storage information.
 
 ## Content and assets
 
@@ -58,6 +59,8 @@ The primary navigation links directly to Home, Selected work, Expertise, About, 
 The homepage features a branded **Follow on LinkedIn** action, and every page footer includes a labelled LinkedIn follow link alongside email and phone contact icons. LinkedIn is the only social profile currently linked because it is the only profile URL supplied and verified in the site content. Add other social links only after the owner confirms the correct public profile URLs; do not guess handles or link to unrelated accounts.
 
 The Resources page includes a project readiness checklist. Progress is stored only in the visitor’s browser using local storage and is never submitted. Visitors can print the worksheet or save it as a PDF from their browser.
+
+The shared privacy notice is dismissed for the current browser session using session storage. The site currently has no analytics or advertising cookies; its Google Fonts request is described in `privacy.html`.
 
 ### Publishing articles and LinkedIn posts
 
