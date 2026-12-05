@@ -2994,6 +2994,67 @@ footer{background:#17324d}
   background:#1769aa;
   color:#fff;
 }
+.case-story-details{
+  margin-top:18px;
+  border-top:0;
+}
+.case-story-details summary{
+  min-height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:10px 14px;
+  border:1px solid #66a8d4;
+  border-radius:10px;
+  background:#438bc0;
+  color:#fff;
+  box-shadow:0 6px 16px rgba(5,24,43,.12);
+  font-size:.9rem;
+  font-weight:650;
+  line-height:1.45;
+  cursor:pointer;
+  list-style:none;
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.case-story-details summary::-webkit-details-marker{display:none}
+.case-story-details summary::after{
+  width:28px;
+  height:28px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:7px;
+  background:rgba(255,255,255,.13);
+  color:#fff;
+  content:"+";
+  font-size:1.15rem;
+  font-weight:500;
+  line-height:1;
+}
+.case-story-details summary:hover,
+.case-story-details summary:focus-visible{
+  border-color:#82badf;
+  background:#1769aa;
+  box-shadow:0 8px 20px rgba(5,24,43,.2);
+}
+.case-story-details[open] summary{
+  border-color:#82badf;
+  border-radius:10px;
+  background:#1769aa;
+}
+.case-story-details[open] summary::after{content:"−"}
+.case-story-details .case-story{
+  padding:18px 4px 4px;
+}
+@media(max-width:560px){
+  .case-story-details summary{
+    min-height:48px;
+    padding:10px 12px;
+    font-size:.84rem;
+  }
+}
 
 /* Executive-grade navigation and wayfinding */
 html{scroll-behavior:smooth}
