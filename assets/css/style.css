@@ -4881,6 +4881,148 @@ main.subpage>section>.wrap{
   .connect-portrait{width:96px;height:96px}
 }
 
+/* Center the portfolio search and keep its results aligned to the field. */
+.home-search-card{
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  text-align:center;
+}
+.home-search-card>div:first-child,
+.home-search-card>.site-search{
+  width:min(100%,760px);
+  margin-inline:auto;
+}
+.home-search-card>div:first-child>p{
+  max-width:64ch;
+  margin-inline:auto;
+}
+.home-search-card .site-search label,
+.search-page-form label{
+  text-align:center;
+}
+.site-search{position:relative}
+.site-search-results{
+  left:50%;
+  right:auto;
+  width:min(100%,760px);
+  transform:translateX(-50%);
+}
+.search-page-form{width:min(100%,760px);margin-inline:auto}
+.search-page-results{
+  width:min(100%,760px);
+  margin-inline:auto;
+}
+.search-page-results>.search-result-count{text-align:center}
+
+/* Three footer groups stay intact on desktop and stack on narrow screens. */
+.footer-inner{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(190px,.8fr);
+  align-items:start;
+  gap:28px clamp(24px,4vw,56px);
+}
+.footer-about{
+  min-width:0;
+  display:grid;
+  align-content:start;
+  justify-items:start;
+  gap:12px;
+}
+.footer-about-copy{
+  max-width:34ch;
+  color:#c3d2e0;
+  font-size:.84rem;
+  line-height:1.65;
+}
+.footer-column-title{
+  grid-column:1/-1;
+  color:#fff;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.06em;
+}
+.footer-inner>nav{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,max-content));
+  align-content:start;
+  justify-content:start;
+  gap:4px 12px;
+}
+.footer-inner>nav .footer-column-title{padding:0 11px 6px}
+.footer-social{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start;
+  justify-content:start;
+  gap:8px;
+  padding:0;
+}
+.footer-social::before{content:none}
+.footer-social .footer-column-title{padding:0 0 6px}
+.footer-social a{min-width:0;justify-content:center}
+.copyright{grid-row:auto}
+@media(max-width:760px){
+  .home-search-card{padding-inline:clamp(16px,5vw,28px)}
+  .home-search-card>div:first-child,
+  .home-search-card>.site-search{
+    width:min(100%,620px);
+  }
+  .site-search-results{
+    width:min(100%,620px);
+    max-height:55dvh;
+  }
+  .search-page-results{width:min(100%,680px)}
+  .footer-inner{
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+  }
+  .footer-about,
+  .footer-inner>nav,
+  .footer-social{
+    width:100%;
+    padding-block:18px;
+  }
+  .footer-inner>nav,
+  .footer-social{
+    border-top:1px solid rgba(255,255,255,.16);
+  }
+  .footer-about-copy{max-width:42ch}
+  .footer-inner>nav .footer-column-title{padding-inline:0}
+  .footer-social{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    justify-content:stretch;
+  }
+  .footer-social .footer-column-title{padding-inline:0}
+  .copyright{
+    margin-top:4px;
+    padding-top:16px;
+  }
+}
+@media(max-width:380px){
+  .home-search-card .site-search-control{
+    gap:7px;
+    padding-inline:9px;
+  }
+  .home-search-card .site-search-control button{
+    min-width:72px;
+    padding-inline:8px;
+  }
+  .footer-social{grid-template-columns:1fr}
+  .footer-social a{justify-content:flex-start}
+}
+
+.brand .brand-name{
+  display:block;
+  color:#dce7f1;
+  font:500 .84rem Inter,sans-serif;
+  letter-spacing:0;
+  text-transform:none;
+  white-space:nowrap;
+}
+.footer-inner .brand .brand-name{color:#fff}
+@media(max-width:560px){
+  .nav .brand .brand-name{font-size:.8rem}
+}
+
 main.subpage .linkedin-card-grid{
   grid-template-columns:minmax(0,1fr);
 }

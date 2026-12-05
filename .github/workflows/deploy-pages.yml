@@ -29,21 +29,20 @@ jobs:
 
       - name: Validate source files
         run: |
-          node --check script.js
-          node --check search.js
-          node --check theme.js
-          node --check content.js
-          node --check resources.js
-          node --check site.js
-          node --check generate-site-files.mjs
-          node --check build-site.mjs
-          node -e "JSON.parse(require('node:fs').readFileSync('content.json', 'utf8'))"
+          node --check assets/js/script.js
+          node --check assets/js/search.js
+          node --check assets/js/content.js
+          node --check assets/js/resources.js
+          node --check assets/js/site.js
+          node --check tools/generate-site-files.mjs
+          node --check tools/build-site.mjs
+          node -e "JSON.parse(require('node:fs').readFileSync('data/content.json', 'utf8'))"
 
       - name: Generate sitemap, robots rules, and RSS feed
-        run: node generate-site-files.mjs https://fixerctrl.github.io/Revised-Itu-Site-/ dist
+        run: node tools/generate-site-files.mjs https://fixerctrl.github.io/Revised-Itu-Site-/ dist
 
       - name: Assemble public site
-        run: node build-site.mjs dist
+        run: node tools/build-site.mjs dist
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

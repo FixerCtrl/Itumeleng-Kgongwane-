@@ -2,6 +2,17 @@
 
 Static, responsive multi-page portfolio built with HTML, CSS and JavaScript.
 
+## Source structure
+
+- `pages/` — page HTML.
+- `assets/css/` — shared stylesheet.
+- `assets/js/` — navigation, search, content and page behavior.
+- `assets/images/` — approved photos and other image assets, grouped by purpose.
+- `data/` — published article and LinkedIn content.
+- `tools/` — site assembly and sitemap/feed generation scripts.
+
+The build assembles a flat public site in `dist/` so existing page, stylesheet, script and image URLs remain unchanged. Edit files in the source folders, not the generated `dist/` output.
+
 ## Pages
 
 - `index.html` — introduction and previews that route visitors to the dedicated pages.
@@ -27,7 +38,7 @@ The site uses a single light theme with a white background, navy navigation and 
 
 All owner and project photo targets are marked with `data-photo-slot` attributes. Search for a slot name to find the exact placeholder in its page source.
 
-| Photo slot | Suggested file | What to use |
+| Photo slot | Public image path | What to use |
 | --- | --- | --- |
 | `home-portrait` | `images/portfolio/itumeleng.jpg` | Current, professional portrait; vertical crop. |
 | `home-lab-research` | `images/portfolio/lab-research.jpg` | Itumeleng in a lab, reviewing a trial or discussing research. |
@@ -50,9 +61,9 @@ All owner and project photo targets are marked with `data-photo-slot` attributes
 | `award-general-manager-2024` | `images/portfolio/general-manager-award.jpg` | General Manager’s Award presentation. |
 | `award-value-2021` | `images/portfolio/value-award-2021.jpg` | Annual Value Award recognition. |
 
-Create the `images/portfolio/` folder if needed. For `home-portrait`, replace `.owner-photo-space` with `<img class="owner-photo-image" src="images/portfolio/itumeleng.jpg" alt="Itumeleng D. Kgongwane">`. For `about-profile`, replace `.identity-photo-slot` with `<img class="identity-photo-slot-image" src="images/portfolio/itumeleng-about.jpg" alt="Itumeleng D. Kgongwane">`. For all other slots, replace `.photo-slot` with an `<img class="photo-slot-image" ...>` using the matching filename and a specific description for that photograph. Keep images approved for public use and write alt text that describes the actual image.
+Save source images under `assets/images/portfolio/`; the build publishes them at `images/portfolio/`. For `home-portrait`, replace `.owner-photo-space` with `<img class="owner-photo-image" src="images/portfolio/itumeleng.jpg" alt="Itumeleng D. Kgongwane">`. For `about-profile`, replace `.identity-photo-slot` with `<img class="identity-photo-slot-image" src="images/portfolio/itumeleng-about.jpg" alt="Itumeleng D. Kgongwane">`. For all other slots, replace `.photo-slot` with an `<img class="photo-slot-image" ...>` using the matching filename and a specific description for that photograph. Keep images approved for public use and write alt text that describes the actual image.
 
-Article thumbnails are optional and use the `image` and `imageAlt` fields in `content.json`; save those files under `images/portfolio/` too. The artwork on the Awards page and the homepage award panel is currently decorative CSS, not a photo slot. Adding ceremony or award photographs there requires replacing those specific graphics in the page markup.
+Article thumbnails are optional and use the `image` and `imageAlt` fields in `data/content.json`; save image files under `assets/images/portfolio/` too, using the public `images/portfolio/...` path in the content. The artwork on the Awards page and the homepage award panel is currently decorative CSS, not a photo slot. Adding ceremony or award photographs there requires replacing those specific graphics in the page markup.
 
 The primary navigation links directly to Home, Selected work, Expertise, About, Career, Blogs and Resources. LinkedIn updates and Awards are grouped under More. The only site-wide search form sits below the homepage hero text and portrait and opens the results page. Visitors can return to the homepage to start another search. The contact call-to-action remains visible on larger screens.
 
@@ -66,21 +77,21 @@ The shared privacy notice is dismissed for the current browser session using ses
 
 This is a static site deployed through GitHub Actions, so it cannot securely authenticate administrators or save uploads by itself. A real editor for profile, case studies, articles and photos needs a CMS plus an authenticated backend. A Git-backed CMS such as Decap CMS is possible, but it requires an OAuth/authentication service and permissions to be configured before publishing an admin screen. Never put GitHub credentials or access tokens in browser JavaScript. Until that is configured, make approved changes in the repository as described below.
 
-The homepage reserves three blog and three LinkedIn preview cards; these are explicitly marked placeholders until real content is published. Add approved writing and post previews to `content.json`, add any image files to the site under `images/portfolio/`, then commit and push changes to `main`. The Blogs page lists and searches the local article archive, including article body text, and articles open on that page. LinkedIn previews are manually curated and shown on the homepage and LinkedIn page. Do not enter unpublished or unapproved material.
+The homepage reserves three blog and three LinkedIn preview cards; these are explicitly marked placeholders until real content is published. Add approved writing and post previews to `data/content.json`, add any image files under `assets/images/portfolio/`, then commit and push changes to `main`. The Blogs page lists and searches the local article archive, including article body text, and articles open on that page. LinkedIn previews are manually curated and shown on the homepage and LinkedIn page. Do not enter unpublished or unapproved material.
 
 ### Site updates and deployment
 
 The publishing channel is the GitHub repository and its Actions deployment workflow, not an in-browser CMS:
 
-1. Edit the relevant HTML page for profile, career, project or navigation changes, or update `content.json` for blog and LinkedIn content.
-2. Add approved image assets under `images/` and use descriptive alt text.
+1. Edit the relevant page in `pages/` for profile, career, project or navigation changes, or update `data/content.json` for blog and LinkedIn content.
+2. Add approved image assets under `assets/images/` and use descriptive alt text.
 3. Preview and validate the changes locally, then commit and push them to the `main` branch.
 4. The **Build and deploy portfolio** workflow validates JavaScript and JSON, generates the sitemap, robots rules and RSS feed for the GitHub Pages URL, assembles the static site and deploys it.
 5. Review the workflow run under the repository’s **Actions** tab. A manual run is also available through **Actions → Build and deploy portfolio → Run workflow**.
 
 For the first deployment, configure the repository’s GitHub Pages publishing source as **GitHub Actions**. Deployment can only be confirmed after the repository’s Pages settings and workflow permissions allow the workflow to run; no browser upload or authenticated editor is provided by this static implementation.
 
-Add an article to the `articles` array in `content.json`:
+Add an article to the `articles` array in `data/content.json`:
 
 ```json
 {
@@ -107,13 +118,13 @@ The contact form prepares an email in the visitor's email application; this stat
 After the final public HTTPS URL is confirmed, generate `sitemap.xml`, `robots.txt` and `feed.xml` from the repository root:
 
 ```sh
-node generate-site-files.mjs https://your-public-domain.example
+node tools/generate-site-files.mjs https://your-public-domain.example
 ```
 
-The command uses the optional URL path as a deployment prefix when needed, lists the site pages and published articles in the sitemap, and adds published articles to the RSS feed. The generated files are not committed with a placeholder domain. The `site.js` script also sets a canonical URL and Open Graph URL from the deployed HTTPS origin; valid article URLs retain their article query when the article is open.
+The command uses the optional URL path as a deployment prefix when needed, lists pages from `pages/` and published articles from `data/content.json` in the sitemap, and adds published articles to the RSS feed. The generated files are not committed with a placeholder domain. The `site.js` script also sets a canonical URL and Open Graph URL from the deployed HTTPS origin; valid article URLs retain their article query when the article is open.
 
 Once deployed, verify the site in Google Search Console and submit the generated sitemap. Check the generated feed and sitemap against the public deployment. Search engine indexing and ranking are not guaranteed.
 
 ## Validation
 
-Check JavaScript syntax with `node --check script.js`, `node --check search.js`, `node --check content.js`, `node --check resources.js` and `node --check generate-site-files.mjs`. Validate `content.json` and local HTML navigation when publishing content or changing links. Links that look like buttons remain anchor elements for navigation and keyboard accessibility; action controls use actual buttons.
+Build the public site with `node tools/build-site.mjs dist`. Check JavaScript syntax with `node --check assets/js/script.js`, `node --check assets/js/search.js`, `node --check assets/js/content.js`, `node --check assets/js/resources.js`, `node --check assets/js/site.js` and `node --check tools/generate-site-files.mjs`. Validate `data/content.json` and local HTML navigation when publishing content or changing links. Links that look like buttons remain anchor elements for navigation and keyboard accessibility; action controls use actual buttons.

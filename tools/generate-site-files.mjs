@@ -1,5 +1,5 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 
 const [siteOrigin, outputDirectory = process.cwd()] = process.argv.slice(2);
 if (!siteOrigin) {
@@ -13,9 +13,9 @@ if (!siteOrigin) {
   base.pathname = `${base.pathname.replace(/\/+$/, '')}/`;
 
   const output = resolve(outputDirectory);
-  const files = await readdir(process.cwd());
+  const files = await readdir(join(process.cwd(), 'pages'));
   const pages = files.filter(file => file.endsWith('.html')).sort();
-  const content = JSON.parse(await readFile(resolve(process.cwd(), 'content.json'), 'utf8'));
+  const content = JSON.parse(await readFile(join(process.cwd(), 'data', 'content.json'), 'utf8'));
   if (!Array.isArray(content.articles)) throw new Error('content.json must contain an articles array.');
 
   const absoluteUrl = path => new URL(path, base).href;
