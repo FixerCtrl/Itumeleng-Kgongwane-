@@ -2995,21 +2995,24 @@ footer{background:#17324d}
   color:#fff;
 }
 
-/* Match header navigation buttons to the footer's outlined link treatment. */
+/* Keep navigation quiet until selected; show a border only on the active item. */
 .nav .menu-btn{
   min-width:84px;
   height:44px;
-  border:1px solid rgba(255,255,255,.2);
+  border:1px solid transparent;
   border-radius:8px;
-  background:rgba(255,255,255,.055);
+  background:transparent;
   color:#edf4fa;
   font-weight:600;
 }
-.nav .menu-btn:hover,
 .nav .menu-btn[aria-expanded="true"]{
   border-color:rgba(255,255,255,.34);
   background:rgba(255,255,255,.12);
   color:#fff;
+}
+.nav .menu-btn:hover{
+  border-color:transparent;
+  background:rgba(255,255,255,.08);
 }
 @media(min-width:1221px){
   .nav .links{
@@ -3031,18 +3034,22 @@ footer{background:#17324d}
     min-height:44px;
     justify-content:center;
     padding:0 6px;
-    border:1px solid rgba(255,255,255,.2);
+    border:1px solid transparent;
     border-radius:8px;
-    background:rgba(255,255,255,.055);
+    background:transparent;
     color:#dce7f1;
     font-size:clamp(.68rem,.68vw,.78rem);
     font-weight:600;
   }
   .nav .nav-more>summary::after{margin-left:5px}
   .nav .links>a:hover,
-  .nav .links>a[aria-current="page"],
   .nav .nav-more>summary:hover,
-  .nav .nav-more[open]>summary,
+  .nav .nav-more[open]>summary{
+    border-color:transparent;
+    background:rgba(255,255,255,.08);
+    color:#fff;
+  }
+  .nav .links>a[aria-current="page"],
   .nav .nav-more.has-current>summary{
     border-color:rgba(255,255,255,.34);
     background:rgba(255,255,255,.12);
@@ -3056,17 +3063,22 @@ footer{background:#17324d}
     height:48px;
     min-height:48px;
     padding:0 14px;
-    border:1px solid rgba(255,255,255,.16);
+    border:1px solid transparent;
     border-radius:8px;
-    background:rgba(255,255,255,.045);
+    background:transparent;
     color:#e5edf5;
     font-size:.9rem;
     font-weight:600;
   }
   .nav .links>a:hover,
-  .nav .links>a[aria-current="page"],
   .nav .nav-more>summary:hover,
   .nav .nav-more[open]>summary{
+    border-color:transparent;
+    background:rgba(255,255,255,.08);
+    color:#fff;
+  }
+  .nav .links>a[aria-current="page"],
+  .nav .nav-more.has-current>summary{
     border-color:rgba(255,255,255,.32);
     background:rgba(255,255,255,.12);
     color:#fff;
@@ -3145,7 +3157,6 @@ footer{background:#17324d}
 
 /* Executive-grade navigation and wayfinding */
 html{scroll-behavior:smooth}
-.nav .mobile-nav-contact{display:none}
 header.nav{
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
@@ -3250,18 +3261,6 @@ header.nav{
   }
 }
 @media(max-width:560px){
-  .nav .mobile-nav-contact{
-    min-height:48px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin-top:6px;
-    border:1px solid #66a8d4;
-    border-radius:8px;
-    background:#438bc0;
-    color:#fff!important;
-    font-weight:650;
-  }
   .back-to-top{
     right:14px;
     bottom:14px;

@@ -2,15 +2,6 @@
 const menuButton = document.querySelector('.menu-btn');
 const mainNavigation = document.querySelector('#main-navigation');
 if (menuButton && mainNavigation) {
-  const contactLink = document.querySelector('.nav-cta');
-  if (contactLink) {
-    const mobileContact = document.createElement('a');
-    mobileContact.className = 'mobile-nav-contact';
-    mobileContact.href = contactLink.getAttribute('href') || 'contact.html';
-    mobileContact.textContent = 'Let’s talk';
-    mainNavigation.append(mobileContact);
-  }
-
   menuButton.addEventListener('click', () => {
     const expanded = menuButton.getAttribute('aria-expanded') === 'true';
     menuButton.setAttribute('aria-expanded', String(!expanded));
