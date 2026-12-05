@@ -77,34 +77,9 @@ const createLinkedInCard = post => {
   return card;
 };
 
-const createPlaceholderCard = (type, index) => {
-  const isArticle = type === 'article';
-  const card = createElement('article',
-    `content-card content-placeholder-card${isArticle ? '' : ' social-post-card has-post-image'}`);
-  card.append(createElement('div',
-    `content-card-image content-image-placeholder ${isArticle ? 'article-image-slot' : 'linkedin-image-slot'}`,
-    isArticle ? 'Article image space' : 'LinkedIn post image space'));
-  const copy = createElement('div', 'content-card-copy');
-  const label = isArticle ? 'BLOG POST' : 'LINKEDIN POST';
-  copy.append(createElement('p', 'content-meta', `${label} SLOT ${String(index).padStart(2, '0')}`));
-  copy.append(createElement('h3', '', isArticle ? 'Your next blog post' : 'Your next LinkedIn update'));
-  copy.append(createElement('p', 'content-excerpt', isArticle
-    ? 'Add an approved article to content.json to publish it here and in the Blogs archive.'
-    : 'Add an approved post preview to content.json to feature it here.'));
-  copy.append(createElement('span', 'content-placeholder-note', 'Content placeholder'));
-  card.append(copy);
-  return card;
-};
-
-const renderCards = (container, items, renderCard, emptyMessage, placeholderType, showPlaceholders = true) => {
+const renderCards = (container, items, renderCard, emptyMessage) => {
   container.replaceChildren();
   const cards = items.map(renderCard);
-  const placeholderCount = Number(container.dataset.placeholderCount) || 0;
-  if (showPlaceholders && placeholderType && cards.length < placeholderCount) {
-    for (let index = cards.length + 1; index <= placeholderCount; index += 1) {
-      cards.push(createPlaceholderCard(placeholderType, index));
-    }
-  }
   if (!cards.length) container.append(createElement('p', 'content-empty', emptyMessage));
   else container.append(...cards);
 };
@@ -162,6 +137,10 @@ const renderArticle = (article, listing, reader) => {
 };
 
 const showContentError = () => {
+  document.querySelectorAll('[data-articles], [data-linkedin-posts]').forEach(container => {
+    container.replaceChildren();
+  });
+  document.querySelector('.insights-filters')?.setAttribute('hidden', '');
   document.querySelectorAll('[data-content-error]').forEach(element => {
     element.hidden = false;
   });
@@ -204,6 +183,7 @@ fetch(contentUrl)
     const articleContainers = [...document.querySelectorAll('[data-articles]')];
     const articleFilter = document.querySelector('[data-article-filter]');
     const categoryFilter = document.querySelector('[data-article-category]');
+    if (!articles.length) articleFilter?.closest('.insights-filters')?.setAttribute('hidden', '');
     if (categoryFilter) {
       [...new Set(articles.map(article => article.category))].sort().forEach(category => {
         const option = createElement('option', '', category);
@@ -222,8 +202,7 @@ fetch(contentUrl)
           (!query || `${article.title} ${article.category} ${article.excerpt} ${(article.body || []).join(' ')}`.toLocaleLowerCase().includes(query))
           && (!category || article.category === category));
         renderCards(container, filtered, createArticleCard,
-          query || category ? 'No articles match these filters.' : 'No articles have been published yet.',
-          'article', !query && !category && articles.length < Number(container.dataset.placeholderCount));
+          query || category ? 'No articles match these filters.' : 'No blog articles are available at the moment.');
       });
     };
     articleFilter?.addEventListener('input', renderArticles);
@@ -234,8 +213,7 @@ fetch(contentUrl)
       const limit = Number(container.dataset.limit);
       const posts = Number.isFinite(limit) ? linkedinPosts.slice(0, limit) : linkedinPosts;
       renderCards(container, posts, createLinkedInCard,
-        'No LinkedIn post previews have been added yet. Visit the profile for updates.',
-        'linkedin', posts.length < Number(container.dataset.placeholderCount));
+        'No LinkedIn updates are featured here at the moment.');
     });
 
     const postSlug = new URLSearchParams(window.location.search).get('post');

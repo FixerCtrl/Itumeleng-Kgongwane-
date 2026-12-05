@@ -30,38 +30,13 @@ The build assembles a flat public site in `dist/` so existing page, stylesheet, 
 
 ## Content and assets
 
-All provided career and project information is kept in the relevant page. The site source contains no real photographs; the portrait, project and award visuals are CSS graphics/placeholders. No generic stock or external photos are used. Replace the placeholders only with approved owner, project, mill, study and award images.
+All provided career and project information is kept in the relevant page. The approved owner portrait is used on the homepage and About page. Other project and event photographs are not published until approved images are available; award artwork is decorative CSS, not a photograph. No generic stock or external photos are used.
 
 The site uses a single light theme with a white background, navy navigation and restrained blue accents.
 
 ### Photo locations
 
-All owner and project photo targets are marked with `data-photo-slot` attributes. Search for a slot name to find the exact placeholder in its page source.
-
-| Photo slot | Public image path | What to use |
-| --- | --- | --- |
-| `home-portrait` | `images/portfolio/itumeleng.jpg` | Current, professional portrait; vertical crop. |
-| `home-lab-research` | `images/portfolio/lab-research.jpg` | Itumeleng in a lab, reviewing a trial or discussing research. |
-| `home-mill-process` | `images/portfolio/mill-process.jpg` | Mill, manufacturing equipment or an approved site photograph. |
-| `home-speaking-recognition` | `images/portfolio/speaking-recognition.jpg` | Speaking, presenting or receiving recognition. |
-| `about-profile` | `images/portfolio/itumeleng-about.jpg` | Professional portrait shown on the About page. |
-| `about-lab-research` | `images/portfolio/about-research.jpg` | Research, trials or technical review. |
-| `about-team-leadership` | `images/portfolio/team-leadership.jpg` | Team collaboration, mentoring or project leadership. |
-| `about-speaking` | `images/portfolio/about-speaking.jpg` | Industry discussions, presentations or events. |
-| `career-mill-operations` | `images/portfolio/career-mill.jpg` | Manufacturing, mill visits or process improvement. |
-| `career-r-and-d` | `images/portfolio/career-research.jpg` | R&amp;D collaboration, testing or scale-up. |
-| `career-education` | `images/portfolio/education.jpg` | Graduation, study or a professional milestone. |
-| `work-product-development` | `images/portfolio/product-development.jpg` | Product trials, materials or packaging work. |
-| `work-mill-scale-up` | `images/portfolio/mill-scale-up.jpg` | Process equipment, site work or mill operations. |
-| `work-collaboration` | `images/portfolio/project-team.jpg` | Project teams, customer trials or technical reviews. |
-| `expertise-technical-review` | `images/portfolio/technical-review.jpg` | Technical review, analysis or process assessment. |
-| `expertise-commercial-analysis` | `images/portfolio/commercial-analysis.jpg` | Financial modelling, market analysis or planning. |
-| `expertise-speaking` | `images/portfolio/advisory-speaking.jpg` | Presentations, workshops or leadership discussions. |
-| `award-global-gold-2022` | `images/portfolio/global-gold-2022.jpg` | Graz ceremony or award presentation. |
-| `award-general-manager-2024` | `images/portfolio/general-manager-award.jpg` | General Manager’s Award presentation. |
-| `award-value-2021` | `images/portfolio/value-award-2021.jpg` | Annual Value Award recognition. |
-
-Save source images under `assets/images/portfolio/`; the build publishes them at `images/portfolio/`. For `home-portrait`, replace `.owner-photo-space` with `<img class="owner-photo-image" src="images/portfolio/itumeleng.jpg" alt="Itumeleng D. Kgongwane">`. For `about-profile`, replace `.identity-photo-slot` with `<img class="identity-photo-slot-image" src="images/portfolio/itumeleng-about.jpg" alt="Itumeleng D. Kgongwane">`. For all other slots, replace `.photo-slot` with an `<img class="photo-slot-image" ...>` using the matching filename and a specific description for that photograph. Keep images approved for public use and write alt text that describes the actual image.
+The approved portrait is stored at `assets/images/portfolio/itumeleng.jpg` and published as `images/portfolio/itumeleng.jpg`. It is used on the homepage and About page. Keep its alternative text specific to the actual photograph; add other photographs only when approved for public use.
 
 Article thumbnails are optional and use the `image` and `imageAlt` fields in `data/content.json`; save image files under `assets/images/portfolio/` too, using the public `images/portfolio/...` path in the content. The artwork on the Awards page and the homepage award panel is currently decorative CSS, not a photo slot. Adding ceremony or award photographs there requires replacing those specific graphics in the page markup.
 
@@ -77,7 +52,7 @@ The shared privacy notice is dismissed for the current browser session using ses
 
 This is a static site deployed through GitHub Actions, so it cannot securely authenticate administrators or save uploads by itself. A real editor for profile, case studies, articles and photos needs a CMS plus an authenticated backend. A Git-backed CMS such as Decap CMS is possible, but it requires an OAuth/authentication service and permissions to be configured before publishing an admin screen. Never put GitHub credentials or access tokens in browser JavaScript. Until that is configured, make approved changes in the repository as described below.
 
-The homepage reserves three blog and three LinkedIn preview cards; these are explicitly marked placeholders until real content is published. Add approved writing and post previews to `data/content.json`, add any image files under `assets/images/portfolio/`, then commit and push changes to `main`. The Blogs page lists and searches the local article archive, including article body text, and articles open on that page. LinkedIn previews are manually curated and shown on the homepage and LinkedIn page. Do not enter unpublished or unapproved material.
+The homepage and dedicated Blogs and LinkedIn pages show published content only; when no posts are available, they display a concise empty state rather than fabricated preview cards. Add approved writing and post previews to `data/content.json`, add any image files under `assets/images/portfolio/`, then commit and push changes to `main`. The Blogs page lists and searches the local article archive, including article body text, and articles open on that page. LinkedIn previews are manually curated and shown on the homepage and LinkedIn page. Do not enter unpublished or unapproved material.
 
 ### Site updates and deployment
 
