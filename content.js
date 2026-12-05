@@ -59,6 +59,10 @@ const createArticleCard = article => {
 
 const createLinkedInCard = post => {
   const card = createElement('article', 'content-card social-post-card');
+  if (post.image) {
+    card.classList.add('has-post-image');
+    card.append(createImage(post.image, post.imageAlt, 'content-card-image social-post-image'));
+  }
   const copy = createElement('div', 'content-card-copy');
   copy.append(createElement('p', 'content-meta', `LinkedIn · ${formatDate(post.date)}`));
   copy.append(createElement('h3', '', post.title));
@@ -75,7 +79,8 @@ const createLinkedInCard = post => {
 
 const createPlaceholderCard = (type, index) => {
   const isArticle = type === 'article';
-  const card = createElement('article', `content-card content-placeholder-card${isArticle ? '' : ' social-post-card'}`);
+  const card = createElement('article',
+    `content-card content-placeholder-card${isArticle ? '' : ' social-post-card has-post-image'}`);
   card.append(createElement('div',
     `content-card-image content-image-placeholder ${isArticle ? 'article-image-slot' : 'linkedin-image-slot'}`,
     isArticle ? 'Article image space' : 'LinkedIn post image space'));
@@ -182,6 +187,15 @@ fetch(contentUrl)
       const url = new URL(post.url);
       if (url.protocol !== 'https:' || !(url.hostname === 'linkedin.com' || url.hostname.endsWith('.linkedin.com'))) {
         throw new Error(`linkedinPosts[${index}].url must be an HTTPS LinkedIn URL.`);
+      }
+      if (post.image !== undefined && (typeof post.image !== 'string' || !post.image.trim())) {
+        throw new Error(`linkedinPosts[${index}].image must be a non-empty path when provided.`);
+      }
+      if (post.imageAlt !== undefined && typeof post.imageAlt !== 'string') {
+        throw new Error(`linkedinPosts[${index}].imageAlt must be a string when provided.`);
+      }
+      if (post.image && !post.imageAlt?.trim()) {
+        throw new Error(`linkedinPosts[${index}].imageAlt is required when an image is provided.`);
       }
     });
     const articles = newestFirst(content.articles);
