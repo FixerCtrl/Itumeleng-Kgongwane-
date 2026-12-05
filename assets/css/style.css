@@ -1988,6 +1988,18 @@ footer{background:#17324d}
 .content-card h3{margin:8px 0;font-size:1.12rem;line-height:1.3}
 .content-excerpt{color:var(--body);font-size:.88rem;line-height:1.6}
 .content-card .text-link{margin-top:auto;padding-top:16px}
+.content-placeholder-card{
+  border-top:3px solid rgba(23,105,170,.5);
+  background:linear-gradient(145deg,var(--card),var(--bg2));
+  box-shadow:none;
+}
+.content-placeholder-card:hover{
+  transform:none;
+  border-color:var(--line);
+  border-top-color:rgba(23,105,170,.5);
+  box-shadow:none;
+}
+.content-placeholder-card .content-card-copy{justify-content:center}
 .content-empty{
   grid-column:1/-1;
   max-width:900px;
@@ -4954,6 +4966,8 @@ main.subpage>section>.wrap{
   .footer-inner{
     grid-template-columns:minmax(0,1fr);
     gap:0;
+    justify-items:center;
+    text-align:center;
   }
   .footer-about,
   .footer-inner>nav,
@@ -4961,20 +4975,28 @@ main.subpage>section>.wrap{
     width:100%;
     padding-block:18px;
   }
+  .footer-about{justify-items:center}
   .footer-inner>nav,
   .footer-social{
     border-top:1px solid rgba(255,255,255,.16);
   }
   .footer-about-copy{max-width:42ch}
-  .footer-inner>nav .footer-column-title{padding-inline:0}
-  .footer-social{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    justify-content:stretch;
+  .footer-inner>nav{
+    grid-template-columns:repeat(2,minmax(0,max-content));
+    justify-content:center;
+    justify-items:center;
   }
-  .footer-social .footer-column-title{padding-inline:0}
+  .footer-inner>nav .footer-column-title{grid-column:1/-1;padding-inline:0}
+  .footer-social{
+    grid-template-columns:repeat(3,minmax(0,max-content));
+    justify-content:center;
+    justify-items:center;
+  }
+  .footer-social .footer-column-title{grid-column:1/-1;padding-inline:0}
   .copyright{
     margin-top:4px;
     padding-top:16px;
+    text-align:center;
   }
 }
 @media(max-width:380px){
@@ -4987,7 +5009,7 @@ main.subpage>section>.wrap{
     padding-inline:8px;
   }
   .footer-social{grid-template-columns:1fr}
-  .footer-social a{justify-content:flex-start}
+  .footer-social a{justify-content:center}
 }
 
 .brand .brand-name{

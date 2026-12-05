@@ -77,9 +77,31 @@ const createLinkedInCard = post => {
   return card;
 };
 
+const createPlaceholderCard = (type, index) => {
+  const isArticle = type === 'article';
+  const titles = isArticle
+    ? ['Engineering & innovation', 'Finance & strategy', 'Leadership & industry']
+    : ['Innovation in practice', 'Engineering · Finance', 'Professional perspectives'];
+  const card = createElement('article', 'content-card content-placeholder-card');
+  const copy = createElement('div', 'content-card-copy');
+  copy.append(createElement('p', 'content-meta', isArticle ? 'Article · Coming soon' : 'LinkedIn · Coming soon'));
+  copy.append(createElement('h3', '', titles[(index - 1) % titles.length]));
+  copy.append(createElement('p', 'content-excerpt', isArticle
+    ? 'A new perspective will be featured here.'
+    : 'A selected professional update will be featured here.'));
+  card.append(copy);
+  return card;
+};
+
 const renderCards = (container, items, renderCard, emptyMessage) => {
   container.replaceChildren();
   const cards = items.map(renderCard);
+  if (!cards.length && container.dataset.emptyPlaceholder) {
+    const placeholderCount = Number(container.dataset.placeholderCount) || 0;
+    for (let index = 1; index <= placeholderCount; index += 1) {
+      cards.push(createPlaceholderCard(container.dataset.emptyPlaceholder, index));
+    }
+  }
   if (!cards.length) container.append(createElement('p', 'content-empty', emptyMessage));
   else container.append(...cards);
 };
