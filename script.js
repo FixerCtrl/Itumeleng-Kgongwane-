@@ -6,24 +6,34 @@ if (navigation) {
       label: 'Selected work',
       description: 'Explore project stories and measurable outcomes.',
       links: [
-        ['case-packaging', 'Sustainable packaging', 'R87M EBITDA · product innovation', 'box'],
-        ['case-mfc', 'MFC scale-up', 'Bagasse pulp · R203M NPV', 'leaf'],
-        ['case-corrugator', 'Corrugator adhesive', 'Customer trials · +141% bond strength', 'chart'],
-        ['case-filler-water', 'Mill cost & water', 'R20M savings · process improvement', 'droplet'],
-        ['case-pgm-inventory', 'PGM inventory', 'Digital supply chain · −45% inventory', 'layers'],
-        ['case-two-tank', 'Two-tank process', 'Process engineering · +27% throughput', 'gear']
+        ['work.html', 'All selected work', 'Browse all project stories', 'layers'],
+        ['work.html#case-packaging', 'Sustainable packaging', 'R87M EBITDA · product innovation', 'box'],
+        ['work.html#case-mfc', 'MFC scale-up', 'Bagasse pulp · R203M NPV', 'leaf'],
+        ['work.html#case-corrugator', 'Corrugator adhesive', 'Customer trials · +141% bond strength', 'chart'],
+        ['work.html#case-filler-water', 'Mill cost & water', 'R20M savings · process improvement', 'droplet'],
+        ['work.html#case-pgm-inventory', 'PGM inventory', 'Digital supply chain · −45% inventory', 'layers'],
+        ['work.html#case-two-tank', 'Two-tank process', 'Process engineering · +27% throughput', 'gear']
       ]
     },
     'expertise.html': {
       label: 'Expertise',
       description: 'Find the right support for your next decision.',
       links: [
-        ['expertise-due-diligence', 'Technical due diligence', 'Assess technology, assets and investment risk', 'search'],
-        ['expertise-commercialisation', 'R&D commercialisation', 'Move innovation toward product and market', 'lightbulb'],
-        ['expertise-operations', 'Process optimisation', 'Improve operations, energy and cost', 'gear'],
-        ['expertise-sustainability', 'Sustainability & ESG', 'Connect standards, portfolio and opportunity', 'leaf'],
-        ['expertise-market-analysis', 'Market analysis', 'Apply finance and industry context', 'chart'],
-        ['expertise-speaking', 'Board & speaking', 'Bring technical and financial perspectives together', 'people']
+        ['expertise.html', 'All expertise', 'Browse all advisory capabilities', 'layers'],
+        ['expertise.html#expertise-due-diligence', 'Technical due diligence', 'Assess technology, assets and investment risk', 'search'],
+        ['expertise.html#expertise-commercialisation', 'R&D commercialisation', 'Move innovation toward product and market', 'lightbulb'],
+        ['expertise.html#expertise-operations', 'Process optimisation', 'Improve operations, energy and cost', 'gear'],
+        ['expertise.html#expertise-sustainability', 'Sustainability & ESG', 'Connect standards, portfolio and opportunity', 'leaf'],
+        ['expertise.html#expertise-market-analysis', 'Market analysis', 'Apply finance and industry context', 'chart'],
+        ['expertise.html#expertise-speaking', 'Board & speaking', 'Bring technical and financial perspectives together', 'people']
+      ]
+    },
+    more: {
+      label: 'More',
+      description: 'Keep exploring insights and recognition.',
+      links: [
+        ['insights.html', 'LinkedIn updates', 'Ideas and professional conversations', 'social'],
+        ['awards.html', 'Awards & recognition', 'Milestones and industry recognition', 'award']
       ]
     }
   };
@@ -47,50 +57,54 @@ if (navigation) {
     icon.innerHTML = iconPaths[name] || iconPaths.layers;
     return icon;
   };
-  const closeMegaMenus = except => {
-    navigation.querySelectorAll('.nav-mega-item').forEach(item => {
-      if (item === except) return;
-      item.classList.remove('open');
-      item.querySelector('.nav-mega-toggle')?.setAttribute('aria-expanded', 'false');
-      item.querySelector('.nav-mega-panel')?.setAttribute('hidden', '');
-    });
-  };
-  Object.entries(menuData).forEach(([href, data]) => {
-    const link = [...navigation.querySelectorAll(':scope > a')].find(item => item.getAttribute('href') === href);
-    if (!link) return;
-    const item = document.createElement('div');
-    item.className = 'nav-mega-item';
-    if (link.getAttribute('aria-current') === 'page') item.classList.add('has-current');
-    const panelId = `nav-mega-${href.replace('.html', '')}`;
-    link.parentNode.insertBefore(item, link);
-    item.append(link);
-    link.classList.add('nav-mega-link');
-    const toggle = document.createElement('button');
-    toggle.className = 'nav-mega-toggle';
-    toggle.type = 'button';
-    toggle.setAttribute('aria-label', `Show ${data.label} links`);
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-controls', panelId);
-    toggle.innerHTML = '<span aria-hidden="true">⌄</span>';
-    item.append(toggle);
-    const panel = document.createElement('div');
-    panel.className = 'nav-mega-panel';
-    panel.id = panelId;
+  const header = navigation.closest('header.nav');
+  const panel = document.createElement('section');
+  panel.className = 'nav-mega-panel';
+  panel.id = 'nav-mega-panel';
+  panel.hidden = true;
+  panel.setAttribute('aria-labelledby', 'nav-mega-title');
+  const heading = document.createElement('div');
+  heading.className = 'nav-mega-heading';
+  const headingCopy = document.createElement('div');
+  headingCopy.className = 'nav-mega-heading-copy';
+  const title = document.createElement('strong');
+  title.id = 'nav-mega-title';
+  const description = document.createElement('span');
+  headingCopy.append(title, description);
+  const closeButton = document.createElement('button');
+  closeButton.className = 'nav-mega-close';
+  closeButton.type = 'button';
+  closeButton.textContent = 'Close';
+  heading.append(headingCopy, closeButton);
+  const grid = document.createElement('div');
+  grid.className = 'nav-mega-grid';
+  panel.append(heading, grid);
+  header?.append(panel);
+
+  const triggers = [];
+  let activeTrigger = null;
+  const closePanel = restoreFocus => {
     panel.hidden = true;
-    panel.setAttribute('aria-label', `${data.label} quick links`);
-    const heading = document.createElement('div');
-    heading.className = 'nav-mega-heading';
-    const title = document.createElement('strong');
+    panel.classList.remove('open');
+    triggers.forEach(trigger => trigger.setAttribute('aria-expanded', 'false'));
+    const previousTrigger = activeTrigger;
+    activeTrigger = null;
+    if (restoreFocus) previousTrigger?.focus();
+  };
+  const openPanel = (trigger, data) => {
+    if (activeTrigger === trigger) {
+      closePanel(false);
+      return;
+    }
+    activeTrigger = trigger;
+    triggers.forEach(item => item.setAttribute('aria-expanded', String(item === trigger)));
     title.textContent = data.label;
-    const description = document.createElement('span');
     description.textContent = data.description;
-    heading.append(title, description);
-    const grid = document.createElement('div');
-    grid.className = 'nav-mega-grid';
-    data.links.forEach(([id, label, detail, iconName]) => {
+    grid.replaceChildren();
+    data.links.forEach(([href, label, detail, iconName]) => {
       const card = document.createElement('a');
       card.className = 'nav-mega-card';
-      card.href = `${href}#${id}`;
+      card.href = href;
       card.append(createIcon(iconName));
       const copy = document.createElement('span');
       copy.className = 'nav-mega-copy';
@@ -102,54 +116,47 @@ if (navigation) {
       card.append(copy);
       grid.append(card);
     });
-    panel.append(heading, grid);
-    item.append(panel);
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      closeMegaMenus(item);
-      item.classList.toggle('open', !open);
-      toggle.setAttribute('aria-expanded', String(!open));
-      panel.hidden = open;
-    });
-  });
+    panel.hidden = false;
+    panel.classList.remove('open');
+    requestAnimationFrame(() => panel.classList.add('open'));
+  };
+  const addTrigger = (source, data, current = false) => {
+    if (!source) return;
+    const trigger = document.createElement('button');
+    trigger.className = 'nav-mega-trigger';
+    trigger.type = 'button';
+    trigger.textContent = data.label;
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-controls', panel.id);
+    if (current) trigger.setAttribute('aria-current', 'page');
+    if (source.classList.contains('active')) trigger.classList.add('active');
+    source.replaceWith(trigger);
+    trigger.addEventListener('click', () => openPanel(trigger, data));
+    triggers.push(trigger);
+  };
 
-  const moreMenu = navigation.querySelector('.nav-more');
-  if (moreMenu) {
-    moreMenu.classList.add('nav-more-mega');
-    const moreItems = [
-      ['insights.html', 'LinkedIn updates', 'Ideas and professional conversations', 'social'],
-      ['awards.html', 'Awards & recognition', 'Milestones and industry recognition', 'award']
-    ];
-    const linksContainer = moreMenu.querySelector('.nav-more-links');
-    linksContainer?.querySelectorAll('a').forEach(link => {
-      const info = moreItems.find(([href]) => href === link.getAttribute('href'));
-      if (!info) return;
-      const card = document.createElement('span');
-      card.className = 'nav-more-card';
-      const existingLink = link.cloneNode(true);
-      existingLink.replaceChildren(createIcon(info[3]), document.createTextNode(info[1]));
-      const detail = document.createElement('small');
-      detail.textContent = info[2];
-      card.append(existingLink, detail);
-      link.replaceWith(card);
-    });
-    moreMenu.querySelector('summary')?.addEventListener('click', () => closeMegaMenus());
-  }
-
-  navigation.addEventListener('click', event => {
-    if (event.target.closest('.nav-mega-item')) return;
-    if (event.target.closest('.nav-more')) closeMegaMenus();
-  });
-  document.addEventListener('click', event => {
-    if (!navigation.contains(event.target)) {
-      closeMegaMenus();
-      navigation.querySelector('.nav-more')?.removeAttribute('open');
+  Object.entries(menuData).forEach(([key, data]) => {
+    if (key === 'more') {
+      const moreMenu = navigation.querySelector('.nav-more');
+      const isCurrent = Boolean(moreMenu?.classList.contains('has-current') ||
+        moreMenu?.querySelector('[aria-current="page"]'));
+      addTrigger(moreMenu, data, isCurrent);
+      return;
     }
+    const link = [...navigation.querySelectorAll(':scope > a')]
+      .find(item => item.getAttribute('href') === key);
+    addTrigger(link, data, link?.getAttribute('aria-current') === 'page');
+  });
+
+  closeButton.addEventListener('click', () => closePanel(true));
+  document.addEventListener('click', event => {
+    if (panel.contains(event.target) || event.target.closest('.nav-mega-trigger')) return;
+    closePanel(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    closeMegaMenus();
-    navigation.querySelector('.nav-more')?.removeAttribute('open');
+    if (panel.hidden) return;
+    closePanel(true);
   });
 }
 
@@ -166,7 +173,8 @@ if (menuButton && mainNavigation) {
 
   document.addEventListener('click', event => {
     if (!mainNavigation.classList.contains('open')) return;
-    if (mainNavigation.contains(event.target) || menuButton.contains(event.target)) return;
+    if (mainNavigation.contains(event.target) || menuButton.contains(event.target) ||
+      event.target.closest('.nav-mega-panel')) return;
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'Open menu');
     menuButton.textContent = 'Menu';
