@@ -57,7 +57,6 @@ if (navigation) {
     icon.innerHTML = iconPaths[name] || iconPaths.layers;
     return icon;
   };
-  const header = navigation.closest('header.nav');
   const panel = document.createElement('section');
   panel.className = 'nav-mega-panel';
   panel.id = 'nav-mega-panel';
@@ -79,7 +78,7 @@ if (navigation) {
   const grid = document.createElement('div');
   grid.className = 'nav-mega-grid';
   panel.append(heading, grid);
-  header?.append(panel);
+  navigation.append(panel);
 
   const triggers = [];
   let activeTrigger = null;
