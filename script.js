@@ -115,6 +115,7 @@ if (navigation) {
       card.append(copy);
       grid.append(card);
     });
+    trigger.after(panel);
     panel.hidden = false;
     panel.classList.remove('open');
     requestAnimationFrame(() => panel.classList.add('open'));
