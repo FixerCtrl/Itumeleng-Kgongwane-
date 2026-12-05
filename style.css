@@ -2939,6 +2939,62 @@ footer{background:#17324d}
   color:var(--cyd);
 }
 
+/* Unified button system */
+.btn,
+.btn.primary,
+.btn.ghost,
+.text-link,
+.featured-carousel .featured-action,
+.site-search-control button,
+.resource-actions .btn,
+.home-social-actions .btn{
+  border:1px solid #66a8d4;
+  border-radius:8px;
+  background:#438bc0;
+  color:#fff;
+  box-shadow:0 8px 22px rgba(5,24,43,.16);
+  text-decoration:none;
+}
+.btn:hover,
+.btn.primary:hover,
+.btn.ghost:hover,
+.text-link:hover,
+.featured-carousel .featured-action:hover,
+.site-search-control button:hover,
+.resource-actions .btn:hover,
+.home-social-actions .btn:hover{
+  border-color:#82badf;
+  background:#1769aa;
+  color:#fff;
+  box-shadow:0 10px 24px rgba(5,24,43,.22);
+  text-decoration:none;
+}
+.nav .nav-cta,
+.nav .menu-btn{
+  border-radius:8px;
+}
+.chip,
+.carousel-arrow,
+.carousel-toggle,
+.featured-carousel .carousel-arrow,
+.featured-carousel .carousel-toggle{
+  border:1px solid #66a8d4;
+  border-radius:8px;
+  background:#438bc0;
+  color:#fff;
+  box-shadow:0 6px 16px rgba(5,24,43,.12);
+}
+.chip:hover,
+.chip.on,
+.carousel-arrow:hover,
+.carousel-toggle:hover,
+.featured-carousel .carousel-arrow:hover,
+.featured-carousel .carousel-toggle:hover{
+  border-color:#82badf;
+  background:#1769aa;
+  color:#fff;
+}
+
 @media(max-width:760px){
   .home-hero-grid{justify-items:center}
   .home-intro{margin-inline:auto;text-align:center}
