@@ -4013,27 +4013,30 @@ main.home-page>section.home-cta{
   .connect-links{max-width:390px;margin-top:22px;text-align:left}
   .connect-link{min-height:56px}
   .connect-qr-panel{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) 156px;
-    justify-items:start;
-    gap:4px 16px;
+    display:flex;
+    align-items:center;
+    gap:8px;
     padding:20px;
     border-top:1px solid #dbe5ed;
     border-left:0;
-    text-align:left;
+    text-align:center;
   }
-  .connect-qr-copy{grid-column:1;align-self:end}
+  .connect-qr-copy{width:100%}
   .connect-qr-copy h2{font-size:1.2rem}
-  .connect-qr-copy p{margin:5px 0 0;font-size:.78rem}
-  .connect-qr-link{width:156px;grid-column:2;grid-row:1/4;padding:8px;border-radius:10px}
-  .connect-qr-download{grid-column:1;margin-top:6px}
-  .connect-url{grid-column:1;margin-top:1px;font-size:.68rem}
+  .connect-qr-copy p{margin:5px auto 4px;font-size:.82rem}
+  .connect-qr-link{
+    width:min(76vw,260px);
+    padding:12px;
+    border-radius:12px;
+  }
+  .connect-qr-download{margin-top:5px}
+  .connect-url{margin-top:2px;font-size:.72rem}
 }
 @media(max-width:380px){
-  .connect-qr-panel{grid-template-columns:minmax(0,1fr) 128px;gap:4px 10px;padding:16px}
-  .connect-qr-link{width:128px}
-  .connect-qr-copy .eyebrow{font-size:.6rem}
-  .connect-qr-copy h2{font-size:1.05rem}
+  .connect-qr-panel{padding:18px 14px}
+  .connect-qr-link{width:min(78vw,240px);padding:10px}
+  .connect-qr-copy .eyebrow{font-size:.64rem}
+  .connect-qr-copy h2{font-size:1.1rem}
 }
 @media(prefers-reduced-motion:reduce){
   .connect-link{transition:none}
