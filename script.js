@@ -33,7 +33,8 @@ if (navigation) {
       description: 'Keep exploring insights and recognition.',
       links: [
         ['insights.html', 'LinkedIn updates', 'Ideas and professional conversations', 'social'],
-        ['awards.html', 'Awards & recognition', 'Milestones and industry recognition', 'award']
+        ['awards.html', 'Awards & recognition', 'Milestones and industry recognition', 'award'],
+        ['connect.html', 'Networking card', 'Share profile, contact details and QR code', 'people']
       ]
     }
   };
