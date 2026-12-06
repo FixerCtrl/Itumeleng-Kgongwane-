@@ -1989,17 +1989,28 @@ footer{background:#17324d}
 .content-excerpt{color:var(--body);font-size:.88rem;line-height:1.6}
 .content-card .text-link{margin-top:auto;padding-top:16px}
 .content-placeholder-card{
-  border-top:3px solid rgba(23,105,170,.5);
-  background:linear-gradient(145deg,var(--card),var(--bg2));
+  min-height:340px;
+  border-style:dashed;
+  background:linear-gradient(155deg,var(--card),var(--bg2));
   box-shadow:none;
 }
-.content-placeholder-card:hover{
-  transform:none;
-  border-color:var(--line);
-  border-top-color:rgba(23,105,170,.5);
-  box-shadow:none;
+.content-placeholder-card:hover{transform:none;box-shadow:none}
+.content-placeholder-card .content-image-placeholder{
+  min-height:150px;
+  border:0;
+  border-bottom:1px dashed var(--line2);
+  background:
+    radial-gradient(ellipse at 70% 22%,rgba(23,105,170,.11),transparent 52%),
+    linear-gradient(145deg,var(--bg2),var(--card));
 }
-.content-placeholder-card .content-card-copy{justify-content:center}
+.content-placeholder-note{
+  margin-top:auto;
+  padding-top:14px;
+  color:var(--cyd);
+  font-size:.78rem;
+  font-weight:600;
+}
+.content-placeholder-card .content-card-copy{min-height:188px}
 .content-empty{
   grid-column:1/-1;
   max-width:900px;
@@ -2566,6 +2577,8 @@ footer{background:#17324d}
   .linkedin-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){
+  .content-placeholder-card{min-height:0}
+  .content-placeholder-card .content-card-copy{min-height:168px}
   .owner-photo-space,.owner-photo-image{aspect-ratio:16/12}
   .owner-portrait figcaption{padding:16px 18px 18px}
 }

@@ -79,27 +79,30 @@ const createLinkedInCard = post => {
 
 const createPlaceholderCard = (type, index) => {
   const isArticle = type === 'article';
-  const titles = isArticle
-    ? ['Engineering & innovation', 'Finance & strategy', 'Leadership & industry']
-    : ['Innovation in practice', 'Engineering · Finance', 'Professional perspectives'];
-  const card = createElement('article', 'content-card content-placeholder-card');
+  const card = createElement('article',
+    `content-card content-placeholder-card${isArticle ? '' : ' social-post-card has-post-image'}`);
+  card.append(createElement('div',
+    `content-card-image content-image-placeholder ${isArticle ? 'article-image-slot' : 'linkedin-image-slot'}`,
+    isArticle ? 'Article image space' : 'LinkedIn post image space'));
   const copy = createElement('div', 'content-card-copy');
-  copy.append(createElement('p', 'content-meta', isArticle ? 'Article · Coming soon' : 'LinkedIn · Coming soon'));
-  copy.append(createElement('h3', '', titles[(index - 1) % titles.length]));
+  const label = isArticle ? 'BLOG POST' : 'LINKEDIN POST';
+  copy.append(createElement('p', 'content-meta', `${label} SLOT ${String(index).padStart(2, '0')}`));
+  copy.append(createElement('h3', '', isArticle ? 'Your next blog post' : 'Your next LinkedIn update'));
   copy.append(createElement('p', 'content-excerpt', isArticle
-    ? 'A new perspective will be featured here.'
-    : 'A selected professional update will be featured here.'));
+    ? 'Add an approved article to content.json to publish it here and in the Blogs archive.'
+    : 'Add an approved post preview to content.json to feature it here.'));
+  copy.append(createElement('span', 'content-placeholder-note', 'Content placeholder'));
   card.append(copy);
   return card;
 };
 
-const renderCards = (container, items, renderCard, emptyMessage) => {
+const renderCards = (container, items, renderCard, emptyMessage, placeholderType, showPlaceholders = true) => {
   container.replaceChildren();
   const cards = items.map(renderCard);
-  if (!cards.length && container.dataset.emptyPlaceholder) {
-    const placeholderCount = Number(container.dataset.placeholderCount) || 0;
-    for (let index = 1; index <= placeholderCount; index += 1) {
-      cards.push(createPlaceholderCard(container.dataset.emptyPlaceholder, index));
+  const placeholderCount = Number(container.dataset.placeholderCount) || 0;
+  if (showPlaceholders && placeholderType && cards.length < placeholderCount) {
+    for (let index = cards.length + 1; index <= placeholderCount; index += 1) {
+      cards.push(createPlaceholderCard(placeholderType, index));
     }
   }
   if (!cards.length) container.append(createElement('p', 'content-empty', emptyMessage));
@@ -224,7 +227,8 @@ fetch(contentUrl)
           (!query || `${article.title} ${article.category} ${article.excerpt} ${(article.body || []).join(' ')}`.toLocaleLowerCase().includes(query))
           && (!category || article.category === category));
         renderCards(container, filtered, createArticleCard,
-          query || category ? 'No articles match these filters.' : 'No blog articles are available at the moment.');
+          query || category ? 'No articles match these filters.' : 'No articles have been published yet.',
+          'article', !query && !category && articles.length < Number(container.dataset.placeholderCount));
       });
     };
     articleFilter?.addEventListener('input', renderArticles);
@@ -235,7 +239,8 @@ fetch(contentUrl)
       const limit = Number(container.dataset.limit);
       const posts = Number.isFinite(limit) ? linkedinPosts.slice(0, limit) : linkedinPosts;
       renderCards(container, posts, createLinkedInCard,
-        'No LinkedIn updates are featured here at the moment.');
+        'No LinkedIn post previews have been added yet. Visit the profile for updates.',
+        'linkedin', posts.length < Number(container.dataset.placeholderCount));
     });
 
     const postSlug = new URLSearchParams(window.location.search).get('post');
