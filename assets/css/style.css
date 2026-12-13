@@ -5121,3 +5121,36 @@ main.subpage .linkedin-card-grid .content-excerpt{
     max-height:420px;
   }
 }
+
+.page-hero[data-banner-photo="recognition"]{--page-banner:url("images/portfolio/sappi-global-gold-ceremony.jpg")}
+.page-hero[data-banner-photo="finance"]{--page-banner:url("images/portfolio/itumeleng.jpg")}
+.page-hero[data-banner-photo="presentation"]{--page-banner:url("images/portfolio/gibs-climate-presentation.jpg")}
+.page-hero[data-banner-photo="portrait"]{--page-banner:url("images/portfolio/itumeleng-professional-portrait.jpg")}
+.page-hero[data-banner-photo]::before{
+  content:"";
+  position:absolute;
+  inset:0 0 0 auto;
+  z-index:0;
+  width:min(54%,780px);
+  pointer-events:none;
+  background-image:
+    linear-gradient(90deg,rgba(243,247,250,0) 0%,rgba(243,247,250,.12) 58%,rgba(243,247,250,.3) 100%),
+    var(--page-banner);
+  background-position:center,center 34%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  opacity:.38;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 34%);
+}
+@media(max-width:760px){
+  .page-hero[data-banner-photo]::before{
+    inset:0 0 auto;
+    width:100%;
+    height:100%;
+    opacity:.13;
+    background-position:center,right 30%;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 32%,#000 72%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 32%,#000 72%,transparent 100%);
+  }
+}
