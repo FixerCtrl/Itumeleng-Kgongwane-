@@ -31,20 +31,18 @@ const validateEntries = (items, type, requiredFields) => {
 };
 
 const createImage = (image, alt, className = 'content-card-image') => {
-  if (image) {
-    const img = createElement('img', className);
-    img.src = image;
-    img.alt = alt || '';
-    img.loading = 'lazy';
-    return img;
-  }
-
-  return createElement('div', `${className} content-image-placeholder`, 'Article cover image');
+  if (!image) return null;
+  const img = createElement('img', className);
+  img.src = image;
+  img.alt = alt || '';
+  img.loading = 'lazy';
+  return img;
 };
 
 const createArticleCard = article => {
   const card = createElement('article', 'content-card');
-  card.append(createImage(article.image, article.imageAlt));
+  const image = createImage(article.image, article.imageAlt);
+  if (image) card.append(image);
   const copy = createElement('div', 'content-card-copy');
   copy.append(createElement('p', 'content-meta', `${article.category} · ${formatDate(article.date)}`));
   copy.append(createElement('h3', '', article.title));
@@ -77,34 +75,9 @@ const createLinkedInCard = post => {
   return card;
 };
 
-const createPlaceholderCard = (type, index) => {
-  const isArticle = type === 'article';
-  const card = createElement('article',
-    `content-card content-placeholder-card${isArticle ? '' : ' social-post-card has-post-image'}`);
-  card.append(createElement('div',
-    `content-card-image content-image-placeholder ${isArticle ? 'article-image-slot' : 'linkedin-image-slot'}`,
-    isArticle ? 'Article image space' : 'LinkedIn post image space'));
-  const copy = createElement('div', 'content-card-copy');
-  const label = isArticle ? 'BLOG POST' : 'LINKEDIN POST';
-  copy.append(createElement('p', 'content-meta', `${label} SLOT ${String(index).padStart(2, '0')}`));
-  copy.append(createElement('h3', '', isArticle ? 'Your next blog post' : 'Your next LinkedIn update'));
-  copy.append(createElement('p', 'content-excerpt', isArticle
-    ? 'Add an approved article to content.json to publish it here and in the Blogs archive.'
-    : 'Add an approved post preview to content.json to feature it here.'));
-  copy.append(createElement('span', 'content-placeholder-note', 'Content placeholder'));
-  card.append(copy);
-  return card;
-};
-
-const renderCards = (container, items, renderCard, emptyMessage, placeholderType, showPlaceholders = true) => {
+const renderCards = (container, items, renderCard, emptyMessage) => {
   container.replaceChildren();
   const cards = items.map(renderCard);
-  const placeholderCount = Number(container.dataset.placeholderCount) || 0;
-  if (showPlaceholders && placeholderType && cards.length < placeholderCount) {
-    for (let index = cards.length + 1; index <= placeholderCount; index += 1) {
-      cards.push(createPlaceholderCard(placeholderType, index));
-    }
-  }
   if (!cards.length) container.append(createElement('p', 'content-empty', emptyMessage));
   else container.append(...cards);
 };
@@ -123,7 +96,8 @@ const renderArticle = (article, listing, reader) => {
   header.append(createElement('h2', '', article.title));
   header.append(createElement('p', 'content-excerpt', article.excerpt));
   reader.append(header);
-  reader.append(createImage(article.image, article.imageAlt, 'article-reader-image'));
+  const image = createImage(article.image, article.imageAlt, 'article-reader-image');
+  if (image) reader.append(image);
 
   const body = createElement('div', 'article-reader-body');
   (article.body || []).forEach(paragraph => body.append(createElement('p', '', paragraph)));
@@ -164,7 +138,10 @@ const renderArticle = (article, listing, reader) => {
 const showContentError = () => {
   document.querySelectorAll('[data-articles], [data-linkedin-posts]').forEach(container => {
     container.replaceChildren();
+    const group = container.closest('.updates-group');
+    if (group) group.hidden = false;
   });
+  document.querySelector('.home-updates')?.removeAttribute('hidden');
   document.querySelector('.insights-filters')?.setAttribute('hidden', '');
   document.querySelectorAll('[data-content-error]').forEach(element => {
     element.hidden = false;
@@ -227,10 +204,12 @@ fetch(contentUrl)
           (!query || `${article.title} ${article.category} ${article.excerpt} ${(article.body || []).join(' ')}`.toLocaleLowerCase().includes(query))
           && (!category || article.category === category));
         renderCards(container, filtered, createArticleCard,
-          query || category ? 'No articles match these filters.' : 'No articles have been published yet.',
-          'article', !query && !category && articles.length < Number(container.dataset.placeholderCount));
+          query || category ? 'No articles match these filters.' : 'No articles have been published yet.');
+        const group = container.closest('.updates-group');
+        if (group) group.hidden = !articles.length;
       });
     };
+    if (articles.length) document.querySelector('.home-updates')?.removeAttribute('hidden');
     articleFilter?.addEventListener('input', renderArticles);
     categoryFilter?.addEventListener('change', renderArticles);
     renderArticles();
@@ -239,9 +218,11 @@ fetch(contentUrl)
       const limit = Number(container.dataset.limit);
       const posts = Number.isFinite(limit) ? linkedinPosts.slice(0, limit) : linkedinPosts;
       renderCards(container, posts, createLinkedInCard,
-        'No LinkedIn post previews have been added yet. Visit the profile for updates.',
-        'linkedin', posts.length < Number(container.dataset.placeholderCount));
+        'No LinkedIn post previews have been added yet. Visit the profile for updates.');
+      const group = container.closest('.updates-group');
+      if (group) group.hidden = !posts.length;
     });
+    if (linkedinPosts.length) document.querySelector('.home-updates')?.removeAttribute('hidden');
 
     const postSlug = new URLSearchParams(window.location.search).get('post');
     if (postSlug) {
