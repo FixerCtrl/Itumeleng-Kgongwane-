@@ -30,7 +30,7 @@ The build assembles a flat public site in `dist/` so existing page, stylesheet, 
 
 ## Content and assets
 
-All provided career and project information is kept in the relevant page. The approved owner portrait is used on the homepage and About page. Other project and event photographs are not published until approved images are available; award artwork is decorative CSS, not a photograph. No generic stock or external photos are used.
+All provided career and project information is kept in the relevant page. Selected owner photos are used for the homepage and About portrait, the PGDip milestone, finance studies, a climate-and-finance presentation, and the 2022 Sappi award. Other award artwork remains decorative CSS where no matching photo was supplied. No generic stock or external photos are used.
 
 The site uses a single light theme with a white background, navy navigation and restrained blue accents.
 
@@ -51,17 +51,19 @@ Find a marked location by searching the page source for its placeholder name, su
 | `career-mill-operations` | Manufacturing, mill visits or process improvement. |
 | `career-r-and-d` | R&amp;D collaboration, testing or scale-up. |
 | `career-education` | Graduation, study or a professional milestone. |
+| `career-fordham-finance` | Itumeleng at Fordham Gabelli School of Business in New York. |
+| `career-climate-presentation` | Itumeleng presenting on climate-related risks and financial impact. |
 | `work-product-development` | Product trials, materials or packaging work. |
 | `work-mill-scale-up` | Process equipment, site work or mill operations. |
 | `work-collaboration` | Project teams, customer trials or technical reviews. |
 | `expertise-technical-review` | Technical review, analysis or process assessment. |
 | `expertise-commercial-analysis` | Financial modelling, market analysis or planning. |
 | `expertise-speaking` | Presentations, workshops or leadership discussions. |
-| `award-global-gold-2022` | Graz ceremony or award presentation. |
+| `award-global-gold-2022` | Itumeleng at the Sappi Technical Innovation Awards, holding the framed award. |
 | `award-general-manager-2024` | General Manager’s Award presentation. |
 | `award-value-2021` | Annual Value Award recognition. |
 
-Currently marked picture locations are `home-portrait`, `home-lab-research`, `about-profile` and the three `award-...` entries above. The `home-lab-research` slot currently shows the supplied PGDip celebration photo, rather than a lab photo. Other names are suggestions for future photos and do not yet have a marked location in the page source. The award graphics are decorative CSS; replace the marked graphic with an image and descriptive alt text to use a real photo. The homepage award panel is also decorative CSS and has no photo placeholder. Article thumbnails are optional and use the `image` and `imageAlt` fields in `data/content.json`.
+Currently marked picture locations are `home-portrait`, `home-lab-research`, `about-profile`, `career-fordham-finance`, `career-climate-presentation` and the three `award-...` entries above. The `home-lab-research` slot shows the supplied PGDip celebration photo, rather than a lab photo. The 2022 Global Gold award slot uses the supplied ceremony photo; the 2024 and 2021 award graphics remain decorative CSS because no matching photos were identified. Other names in the table are suggestions for future photos and do not yet have a marked location in the page source. The homepage award panel is also decorative CSS and has no photo placeholder. Article thumbnails are optional and use the `image` and `imageAlt` fields in `data/content.json`.
 
 The primary navigation links directly to Home, Selected work, Expertise, About, Career, Blogs and Resources. LinkedIn updates and Awards are grouped under More. The only site-wide search form sits below the homepage hero text and portrait and opens the results page. Visitors can return to the homepage to start another search. The contact call-to-action remains visible on larger screens.
 
