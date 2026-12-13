@@ -2685,7 +2685,17 @@ footer{background:#17324d}
     var(--bg2);
   color:var(--text);
 }
-.featured-carousel .carousel-art.has-carousel-photo{padding:0}
+.featured-carousel .carousel-art.has-carousel-photo{
+  box-sizing:border-box;
+  align-self:center;
+  width:100%;
+  min-height:0;
+  aspect-ratio:4/3;
+  padding:0;
+  border:1px solid rgba(23,50,77,.2);
+  border-radius:18px;
+  box-shadow:0 12px 28px rgba(23,50,77,.16);
+}
 .featured-carousel .carousel-art.has-carousel-photo::before{display:none}
 .featured-carousel .carousel-art.has-carousel-photo::after{
   display:block;
