@@ -597,6 +597,7 @@ footer{margin-top:0;padding:34px 0;background:#111a2a}
 .award-org{color:var(--cy2);font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .award-detail h3{margin:8px 0;font-size:1.35rem}
 .award-detail p{color:var(--body);font-size:.86rem}
+.award-detail .award-photo-note{margin-top:10px;color:var(--muted);font-size:.75rem}
 .award-detail .text-link{margin-top:12px}
 .award-art{min-height:150px;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:16px;border:1px solid var(--line2);border-radius:12px;background-color:#17243a;background-image:linear-gradient(120deg,rgba(8,19,37,.25),rgba(8,19,37,.82)),none,radial-gradient(ellipse at 75% 30%,rgba(56,189,248,.3),transparent 55%);background-size:auto,60px 104px,auto}
 .award-art strong{font:800 clamp(1.4rem,2.7vw,2.2rem)/.95 var(--head)}
