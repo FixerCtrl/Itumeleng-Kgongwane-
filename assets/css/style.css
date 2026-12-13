@@ -2690,11 +2690,12 @@ footer{background:#17324d}
   align-self:center;
   width:100%;
   min-height:0;
-  aspect-ratio:4/3;
+  aspect-ratio:16/10;
   padding:0;
   border:1px solid rgba(23,50,77,.2);
   border-radius:18px;
   box-shadow:0 12px 28px rgba(23,50,77,.16);
+  background:#102033;
 }
 .featured-carousel .carousel-art.has-carousel-photo::before{display:none}
 .featured-carousel .carousel-art.has-carousel-photo::after{
