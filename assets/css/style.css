@@ -1944,6 +1944,8 @@ footer{background:#17324d}
 .photo-showcase figcaption span{color:var(--body);font-size:.86rem}
 .showcase-intro{max-width:390px;color:var(--body);font-size:.94rem}
 .home-showcase .section-heading-row{align-items:end}
+.home-showcase .photo-showcase{grid-template-columns:minmax(0,520px)}
+.home-showcase .home-lab-research-image{aspect-ratio:3/4}
 .home-updates{padding:clamp(50px,7vw,86px) 0}
 .updates-group{margin-top:34px}
 .updates-group-heading{

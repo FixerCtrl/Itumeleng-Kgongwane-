@@ -34,11 +34,34 @@ All provided career and project information is kept in the relevant page. The ap
 
 The site uses a single light theme with a white background, navy navigation and restrained blue accents.
 
-### Photo locations
+### Photo suggestions and locations
 
-The approved portrait is stored at `assets/images/portfolio/itumeleng.jpg` and published as `images/portfolio/itumeleng.jpg`. It is used on the homepage and About page. Keep its alternative text specific to the actual photograph; add other photographs only when approved for public use.
+Find a marked location by searching the page source for its placeholder name, such as `data-photo-slot="award-global-gold-2022"`. Save approved photos in `assets/images/portfolio/`; the site uses the matching `images/portfolio/...` path.
 
-Article thumbnails are optional and use the `image` and `imageAlt` fields in `data/content.json`; save image files under `assets/images/portfolio/` too, using the public `images/portfolio/...` path in the content. The artwork on the Awards page and the homepage award panel is currently decorative CSS, not a photo slot. Adding ceremony or award photographs there requires replacing those specific graphics in the page markup.
+| Placeholder name | Picture suggestion |
+| --- | --- |
+| `home-portrait` | Current professional portrait; vertical crop. |
+| `home-lab-research` | Itumeleng at the GIBS PGDip Class of 2024 celebration. |
+| `home-mill-process` | Mill, manufacturing equipment or an approved site photograph. |
+| `home-speaking-recognition` | Speaking, presenting or receiving recognition. |
+| `about-profile` | Professional portrait. |
+| `about-lab-research` | Research, trials or technical review. |
+| `about-team-leadership` | Team collaboration, mentoring or project leadership. |
+| `about-speaking` | Industry discussions, presentations or events. |
+| `career-mill-operations` | Manufacturing, mill visits or process improvement. |
+| `career-r-and-d` | R&amp;D collaboration, testing or scale-up. |
+| `career-education` | Graduation, study or a professional milestone. |
+| `work-product-development` | Product trials, materials or packaging work. |
+| `work-mill-scale-up` | Process equipment, site work or mill operations. |
+| `work-collaboration` | Project teams, customer trials or technical reviews. |
+| `expertise-technical-review` | Technical review, analysis or process assessment. |
+| `expertise-commercial-analysis` | Financial modelling, market analysis or planning. |
+| `expertise-speaking` | Presentations, workshops or leadership discussions. |
+| `award-global-gold-2022` | Graz ceremony or award presentation. |
+| `award-general-manager-2024` | General Manager’s Award presentation. |
+| `award-value-2021` | Annual Value Award recognition. |
+
+Currently marked picture locations are `home-portrait`, `home-lab-research`, `about-profile` and the three `award-...` entries above. The `home-lab-research` slot currently shows the supplied PGDip celebration photo, rather than a lab photo. Other names are suggestions for future photos and do not yet have a marked location in the page source. The award graphics are decorative CSS; replace the marked graphic with an image and descriptive alt text to use a real photo. The homepage award panel is also decorative CSS and has no photo placeholder. Article thumbnails are optional and use the `image` and `imageAlt` fields in `data/content.json`.
 
 The primary navigation links directly to Home, Selected work, Expertise, About, Career, Blogs and Resources. LinkedIn updates and Awards are grouped under More. The only site-wide search form sits below the homepage hero text and portrait and opens the results page. Visitors can return to the homepage to start another search. The contact call-to-action remains visible on larger screens.
 
